@@ -1,0 +1,15 @@
+{
+  "name": "blood-frontier-mvp",
+  "version": "1.0.0",
+  "description": "Blood Frontier Multiplayer Western FPS MVP",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,317 @@
+/* Blood Frontier Global Stylesheet */
+
+:root {
+  --color-sand: #dfd3be;
+  --color-gold: #d4af37;
+  --color-gold-hover: #f3cd59;
+  --color-blood-red: #8b0000;
+  --color-charcoal: #121212;
+  --color-panel: rgba(18, 18, 18, 0.85);
+  
+  --font-heading: 'Rye', cursive;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+  color: var(--color-sand);
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+/* Typography styles */
+h1, h2, h3, .western-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  color: var(--color-gold);
+}
+
+/* Wanted Poster Wrapper Card */
+.wanted-card {
+  background-color: #f5f2d0; /* Vintage yellow paper */
+  color: #3b2f2f;
+  border: 10px solid #5c4033;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  padding: 2rem;
+  border-radius: 4px;
+  position: relative;
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  margin: auto;
+}
+
+.wanted-card h2 {
+  color: #8b0000;
+  text-shadow: none;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.wanted-card::before {
+  content: '';
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  border: 2px dashed #8b5a2b;
+  pointer-events: none;
+}
+
+/* Western Buttons */
+.btn-frontier {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+  border: 2px solid var(--color-wood-dark);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  outline: none;
+}
+
+.btn-frontier:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-frontier:active {
+  transform: translateY(1px);
+}
+
+.btn-frontier-danger {
+  background-color: var(--color-blood-red);
+  color: var(--color-sand);
+  border: 2px solid var(--color-charcoal);
+}
+
+.btn-frontier-danger:hover {
+  background-color: #b30000;
+  box-shadow: 0 6px 15px rgba(139, 0, 0, 0.5);
+}
+
+/* Inputs styling */
+.input-frontier {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-sand);
+  color: var(--color-sand);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-frontier:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* Layout Utilities */
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, rgba(18,18,18,0.75) 0%, rgba(12,12,12,0.95) 100%);
+  z-index: 10;
+}
+
+/* HUD elements */
+.hud-panel {
+  position: absolute;
+  padding: 1rem;
+  background: var(--color-panel);
+  border: 2px solid var(--color-gold);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.hud-bottom-left {
+  bottom: 2rem;
+  left: 2rem;
+  min-width: 220px;
+}
+
+.hud-bottom-right {
+  bottom: 2rem;
+  right: 2rem;
+  min-width: 180px;
+  text-align: right;
+}
+
+.hud-top-center {
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  min-width: 200px;
+  padding: 0.5rem 2rem;
+}
+
+.hud-top-right {
+  top: 1.5rem;
+  right: 2rem;
+  min-width: 250px;
+}
+
+/* Scoreboard display */
+.scoreboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.scoreboard-table th, .scoreboard-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(223, 211, 190, 0.2);
+  text-align: left;
+}
+
+.scoreboard-table th {
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+}
+
+/* Hitmarker styles */
+.hitmarker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hitmarker::before, .hitmarker::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+}
+
+/* Cross diagonal lines */
+.hitmarker::before {
+  top: 0; left: 11px; width: 2px; height: 24px;
+  transform: rotate(45deg);
+}
+
+.hitmarker::after {
+  top: 11px; left: 0; width: 24px; height: 2px;
+  transform: rotate(45deg);
+}
+
+.hitmarker.headshot::before, .hitmarker.headshot::after {
+  background: var(--color-blood-red);
+}
+
+/* Minimap/Compass */
+.hud-compass {
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--color-gold);
+  border-radius: 50%;
+  position: relative;
+  background: rgba(18, 18, 18, 0.9);
+  overflow: hidden;
+  margin: 0.5rem auto;
+}
+
+.compass-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.compass-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.compass-dot.enemy {
+  background: var(--color-blood-red);
+}
+
+.compass-dot.bounty {
+  background: var(--color-gold);
+  box-shadow: 0 0 6px var(--color-gold);
+}
+
+.compass-dot.silver {
+  background: #c0c0c0;
+}
+
+.compass-dot.ammo {
+  background: #2e8b57;
+  box-shadow: 0 0 5px #2e8b57;
+}
+
+.compass-marker {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--color-gold);
+}
+
+/* Wanted level stars */
+.wanted-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+
+.star {
+  font-size: 1.5rem;
+  color: rgba(223, 211, 190, 0.2);
+}
+
+.star.active {
+  color: var(--color-gold);
+  text-shadow: 0 0 5px var(--color-gold);
+}
+
+/* Screen damage vignette overlay */
+.damage-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 50px rgba(139, 0, 0, 0.85);
+  pointer-events: none;
+  z-index: 9;
+  animation: flashRed 0.25s ease-out forwards;
+}
+
+@keyframes flashRed {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
